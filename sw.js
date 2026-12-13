@@ -1,0 +1,6 @@
+// Cache only static application shell; never cache bookings, authentication or Telegram API responses.
+const CACHE='sgm-pwa-shell-v1';
+const SHELL=['./icon.svg','./manifest.webmanifest'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));self.skipWaiting();});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim();});
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;if(req.mode==='navigate'){event.respondWith(fetch(req).catch(()=>new Response('<!doctype html><html lang="it"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:18px system-ui;background:#111;color:#fff;padding:24px"><h1>Centro Sportivo SGM</h1><p>Per prenotare è necessaria una connessione Internet.</p></body></html>',{headers:{'Content-Type':'text/html;charset=utf-8'}})));return;}if(/\.(?:svg|webmanifest)$/.test(new URL(req.url).pathname)){event.respondWith(caches.match(req).then(hit=>hit||fetch(req)));}});
