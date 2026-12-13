@@ -1,0 +1,19 @@
+{
+  "name": "Centro Sportivo SGM – Prenotazioni",
+  "short_name": "SGM Prenota",
+  "description": "Prenotazioni impianti sportivi SGM Spadafora Sport",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#f6d21a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
